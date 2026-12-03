@@ -32,6 +32,7 @@ namespace Portafolio.Infrastructure.Common
             return new SkillDto
             {
                 Icon = skill.Icon,
+                ShortName = skill.ShortName,
                 Name = skill.Name,
                 IsVisible = skill.IsVisible,
                 Children = Build(skills, skill.Id)

@@ -15,6 +15,8 @@ public partial class Skill
 
     public string? Icon { get; set; }
 
+    public string? ShortName { get; set; }
+
     public string Name { get; set; } = null!;
 
     public bool IsVisible { get; set; }

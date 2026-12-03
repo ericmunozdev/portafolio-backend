@@ -380,6 +380,9 @@ public partial class PortafolioDbContext : DbContext
                 .HasMaxLength(50)
                 .HasColumnName("name");
             entity.Property(e => e.ProfileId).HasColumnName("profile_id");
+            entity.Property(e => e.ShortName)
+                .HasMaxLength(10)
+                .HasColumnName("short_name");
             entity.Property(e => e.SkillCategoryId).HasColumnName("skill_category_id");
             entity.Property(e => e.UpdatedAt)
                 .HasDefaultValueSql("now()")
