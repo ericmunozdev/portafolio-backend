@@ -33,6 +33,7 @@ namespace Portafolio.Infrastructure.Common
             {
                 Icon = skill.Icon,
                 Name = skill.Name,
+                IsVisible = skill.IsVisible,
                 Children = Build(skills, skill.Id)
             };
         }

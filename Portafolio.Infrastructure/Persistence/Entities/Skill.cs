@@ -1,4 +1,7 @@
-﻿namespace Portafolio.Infrastructure.Persistence.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace Portafolio.Infrastructure.Persistence.Entities;
 
 public partial class Skill
 {
@@ -13,6 +16,8 @@ public partial class Skill
     public string? Icon { get; set; }
 
     public string Name { get; set; } = null!;
+
+    public bool IsVisible { get; set; }
 
     public bool IsActive { get; set; }
 

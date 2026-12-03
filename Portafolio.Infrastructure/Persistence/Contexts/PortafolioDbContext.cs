@@ -1,4 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System;
+using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
 using Portafolio.Infrastructure.Persistence.Entities;
 
 namespace Portafolio.Infrastructure.Persistence.Contexts;
@@ -166,9 +168,7 @@ public partial class PortafolioDbContext : DbContext
             entity.Property(e => e.Id)
                 .HasDefaultValueSql("gen_random_uuid()")
                 .HasColumnName("id");
-            entity.Property(e => e.Collapse)
-                .HasDefaultValue(false)
-                .HasColumnName("collapse");
+            entity.Property(e => e.Collapse).HasColumnName("collapse");
             entity.Property(e => e.Company)
                 .HasMaxLength(255)
                 .HasColumnName("company");
@@ -373,6 +373,9 @@ public partial class PortafolioDbContext : DbContext
             entity.Property(e => e.IsActive)
                 .HasDefaultValue(true)
                 .HasColumnName("is_active");
+            entity.Property(e => e.IsVisible)
+                .HasDefaultValue(true)
+                .HasColumnName("is_visible");
             entity.Property(e => e.Name)
                 .HasMaxLength(50)
                 .HasColumnName("name");
