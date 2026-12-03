@@ -22,7 +22,7 @@ namespace Portafolio.Infrastructure.Common
         {
             return skills
                 .Where(s => s.FatherId == fatherId)
-                .OrderBy(s => s.Name)
+                .OrderBy(s => s.Name, CurriculumComparers.Spanish)
                 .Select(s => BuildNode(skills, s))
                 .ToList();
         }

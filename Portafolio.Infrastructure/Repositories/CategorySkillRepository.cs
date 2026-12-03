@@ -17,6 +17,7 @@ namespace Portafolio.Infrastructure.Repositories
                 .ToListAsync();
 
             return categories
+                .OrderBy(x => x.Name, CurriculumComparers.Spanish)
                 .Select(x => new CategorySkillDto
                 {
                     Category = x.Name,
