@@ -17,10 +17,12 @@ namespace Portafolio.Infrastructure.Repositories
                 .ToListAsync();
 
             return categories
-                .OrderBy(x => x.Name, CurriculumComparers.Spanish)
+                .OrderBy(x => x.Position)
+                .ThenBy(x => x.Name, CurriculumComparers.Spanish)
                 .Select(x => new CategorySkillDto
                 {
                     Category = x.Name,
+                    Position = x.Position,
                     Skills = SkillTreeBuilder.Build(x.Skills)
                 })
                 .ToList();

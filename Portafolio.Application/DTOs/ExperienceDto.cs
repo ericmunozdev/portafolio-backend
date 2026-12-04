@@ -12,7 +12,7 @@
 
         public string Responsibility { get; set; } = string.Empty;
 
-        public bool Collapse { get; set; }
+        public bool IsCollapse { get; set; }
 
         public List<SkillDto> Skills { get; set; } = [];
     }

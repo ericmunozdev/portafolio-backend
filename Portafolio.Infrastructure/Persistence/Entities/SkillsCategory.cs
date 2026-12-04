@@ -11,6 +11,8 @@ public partial class SkillsCategory
 
     public string Name { get; set; } = null!;
 
+    public short Position { get; set; }
+
     public bool IsActive { get; set; }
 
     public DateTime CreatedAt { get; set; }

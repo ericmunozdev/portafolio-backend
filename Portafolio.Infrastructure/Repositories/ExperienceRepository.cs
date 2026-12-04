@@ -26,7 +26,7 @@ namespace Portafolio.Infrastructure.Repositories
                     StartDate = x.StartDate.ToString("MMM yyyy"),
                     EndDate = x.EndDate.HasValue ? x.EndDate.Value.ToString("MMM yyyy") : string.Empty,
                     Responsibility = x.Responsibility,
-                    Collapse = x.Collapse,
+                    IsCollapse = x.IsCollapse,
                     Skills = SkillTreeBuilder.Build(
                         x.ExperienceSkills.Where(es => es.Skill.IsActive).Select(es => es.Skill)
                     )

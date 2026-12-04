@@ -19,7 +19,7 @@ public partial class Experience
 
     public string Responsibility { get; set; } = null!;
 
-    public bool Collapse { get; set; }
+    public bool IsCollapse { get; set; }
 
     public bool IsActive { get; set; }
 

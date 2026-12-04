@@ -168,7 +168,6 @@ public partial class PortafolioDbContext : DbContext
             entity.Property(e => e.Id)
                 .HasDefaultValueSql("gen_random_uuid()")
                 .HasColumnName("id");
-            entity.Property(e => e.Collapse).HasColumnName("collapse");
             entity.Property(e => e.Company)
                 .HasMaxLength(255)
                 .HasColumnName("company");
@@ -180,6 +179,7 @@ public partial class PortafolioDbContext : DbContext
             entity.Property(e => e.IsActive)
                 .HasDefaultValue(true)
                 .HasColumnName("is_active");
+            entity.Property(e => e.IsCollapse).HasColumnName("is_collapse");
             entity.Property(e => e.ProfileId).HasColumnName("profile_id");
             entity.Property(e => e.Responsibility).HasColumnName("responsibility");
             entity.Property(e => e.Role)
@@ -423,6 +423,9 @@ public partial class PortafolioDbContext : DbContext
             entity.Property(e => e.Name)
                 .HasMaxLength(50)
                 .HasColumnName("name");
+            entity.Property(e => e.Position)
+                .HasDefaultValue((short)1)
+                .HasColumnName("position");
             entity.Property(e => e.ProfileId).HasColumnName("profile_id");
             entity.Property(e => e.UpdatedAt)
                 .HasDefaultValueSql("now()")
