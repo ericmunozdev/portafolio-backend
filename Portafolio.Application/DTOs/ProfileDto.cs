@@ -11,5 +11,7 @@
         public string? WorkPosition { get; set; }
 
         public string Presentation { get; set; } = string.Empty;
+        
+        public string? ShortBio { get; set; }
     }
 }

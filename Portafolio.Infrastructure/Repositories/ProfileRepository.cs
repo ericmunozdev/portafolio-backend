@@ -18,7 +18,8 @@ namespace Portafolio.Infrastructure.Repositories
                     WebTitle = x.WebTitle,
                     FullName = x.FullName,
                     WorkPosition = x.WorkPosition,
-                    Presentation = x.Presentation
+                    Presentation = x.Presentation,
+                    ShortBio = x.ShortBio
                 })
                 .FirstOrDefaultAsync();
         }

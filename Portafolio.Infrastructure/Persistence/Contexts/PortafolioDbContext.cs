@@ -276,6 +276,9 @@ public partial class PortafolioDbContext : DbContext
                 .HasDefaultValue(true)
                 .HasColumnName("is_active");
             entity.Property(e => e.Presentation).HasColumnName("presentation");
+            entity.Property(e => e.ShortBio)
+                .HasMaxLength(255)
+                .HasColumnName("short_bio");
             entity.Property(e => e.UpdatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnName("updated_at");

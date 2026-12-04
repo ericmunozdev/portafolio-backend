@@ -15,6 +15,8 @@ public partial class Profile
 
     public string Presentation { get; set; } = null!;
 
+    public string? ShortBio { get; set; }
+
     public bool IsActive { get; set; }
 
     public DateTime CreatedAt { get; set; }
