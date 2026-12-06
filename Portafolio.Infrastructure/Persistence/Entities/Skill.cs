@@ -29,13 +29,13 @@ public partial class Skill
 
     public DateTime? DeletedAt { get; set; }
 
-    public virtual ICollection<AdditionalSkill> AdditionalSkills { get; set; } = new List<AdditionalSkill>();
-
     public virtual ICollection<ExperienceSkill> ExperienceSkills { get; set; } = new List<ExperienceSkill>();
 
     public virtual Skill? Father { get; set; }
 
     public virtual ICollection<Skill> InverseFather { get; set; } = new List<Skill>();
+
+    public virtual ICollection<LearningSkill> LearningSkills { get; set; } = new List<LearningSkill>();
 
     public virtual Profile Profile { get; set; } = null!;
 

@@ -1,19 +1,19 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Portafolio.Application.DTOs;
 using Portafolio.Application.Interfaces;
 using Portafolio.Infrastructure.Persistence.Contexts;
 
 namespace Portafolio.Infrastructure.Repositories
 {
-    public class OtherRepository(PortafolioDbContext context) : IOtherRepository
+    public class AdditionalRepository(PortafolioDbContext context) : IAdditionalRepository
     {
-        public async Task<List<OtherDto>> GetByProfileIdAsync(Guid profileId)
+        public async Task<List<AdditionalDto>> GetByProfileIdAsync(Guid profileId)
         {
-            return await context.Others
+            return await context.Additionals
                 .AsNoTracking()
                 .Where(x => x.ProfileId == profileId && x.IsActive)
                 .OrderBy(x => x.Text)
-                .Select(x => new OtherDto
+                .Select(x => new AdditionalDto
                 {
                     Text = x.Text,
                     Description = x.Description

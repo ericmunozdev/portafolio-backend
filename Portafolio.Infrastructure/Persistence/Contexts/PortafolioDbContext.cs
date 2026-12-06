@@ -12,7 +12,7 @@ public partial class PortafolioDbContext : DbContext
     {
     }
 
-    public virtual DbSet<AdditionalSkill> AdditionalSkills { get; set; }
+    public virtual DbSet<Additional> Additionals { get; set; }
 
     public virtual DbSet<Contact> Contacts { get; set; }
 
@@ -22,7 +22,9 @@ public partial class PortafolioDbContext : DbContext
 
     public virtual DbSet<ExperienceSkill> ExperienceSkills { get; set; }
 
-    public virtual DbSet<Other> Others { get; set; }
+    public virtual DbSet<Learning> Learnings { get; set; }
+
+    public virtual DbSet<LearningSkill> LearningSkills { get; set; }
 
     public virtual DbSet<Profile> Profiles { get; set; }
 
@@ -40,42 +42,36 @@ public partial class PortafolioDbContext : DbContext
     {
         modelBuilder.HasPostgresExtension("pgcrypto");
 
-        modelBuilder.Entity<AdditionalSkill>(entity =>
+        modelBuilder.Entity<Additional>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("additional_skills_pkey");
+            entity.HasKey(e => e.Id).HasName("additional_pkey");
 
-            entity.ToTable("additional_skills");
+            entity.ToTable("additional");
 
-            entity.HasIndex(e => e.SkillId, "idx_additional_skills_skill_id");
-
-            entity.HasIndex(e => new { e.ProfileId, e.SkillId }, "uq_additional_skill").IsUnique();
+            entity.HasIndex(e => e.ProfileId, "idx_additional_profile_id");
 
             entity.Property(e => e.Id)
                 .HasDefaultValueSql("gen_random_uuid()")
                 .HasColumnName("id");
-            entity.Property(e => e.Content)
-                .HasMaxLength(255)
-                .HasColumnName("content");
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnName("created_at");
             entity.Property(e => e.DeletedAt).HasColumnName("deleted_at");
+            entity.Property(e => e.Description).HasColumnName("description");
             entity.Property(e => e.IsActive)
                 .HasDefaultValue(true)
                 .HasColumnName("is_active");
             entity.Property(e => e.ProfileId).HasColumnName("profile_id");
-            entity.Property(e => e.SkillId).HasColumnName("skill_id");
+            entity.Property(e => e.Text)
+                .HasMaxLength(50)
+                .HasColumnName("text");
             entity.Property(e => e.UpdatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnName("updated_at");
 
-            entity.HasOne(d => d.Profile).WithMany(p => p.AdditionalSkills)
+            entity.HasOne(d => d.Profile).WithMany(p => p.Additionals)
                 .HasForeignKey(d => d.ProfileId)
-                .HasConstraintName("additional_skills_profile_id_fkey");
-
-            entity.HasOne(d => d.Skill).WithMany(p => p.AdditionalSkills)
-                .HasForeignKey(d => d.SkillId)
-                .HasConstraintName("additional_skills_skill_id_fkey");
+                .HasConstraintName("additional_profile_id_fkey");
         });
 
         modelBuilder.Entity<Contact>(entity =>
@@ -224,36 +220,63 @@ public partial class PortafolioDbContext : DbContext
                 .HasConstraintName("experience_skills_skill_id_fkey");
         });
 
-        modelBuilder.Entity<Other>(entity =>
+        modelBuilder.Entity<Learning>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("others_pkey");
+            entity.HasKey(e => e.Id).HasName("learnings_pkey");
 
-            entity.ToTable("others");
+            entity.ToTable("learnings");
 
-            entity.HasIndex(e => e.ProfileId, "idx_others_profile_id");
+            entity.HasIndex(e => e.ProfileId, "idx_learnings_profile_id");
 
             entity.Property(e => e.Id)
                 .HasDefaultValueSql("gen_random_uuid()")
                 .HasColumnName("id");
+            entity.Property(e => e.Content)
+                .HasMaxLength(255)
+                .HasColumnName("content");
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnName("created_at");
             entity.Property(e => e.DeletedAt).HasColumnName("deleted_at");
-            entity.Property(e => e.Description).HasColumnName("description");
             entity.Property(e => e.IsActive)
                 .HasDefaultValue(true)
                 .HasColumnName("is_active");
             entity.Property(e => e.ProfileId).HasColumnName("profile_id");
-            entity.Property(e => e.Text)
-                .HasMaxLength(50)
-                .HasColumnName("text");
             entity.Property(e => e.UpdatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnName("updated_at");
 
-            entity.HasOne(d => d.Profile).WithMany(p => p.Others)
+            entity.HasOne(d => d.Profile).WithMany(p => p.Learnings)
                 .HasForeignKey(d => d.ProfileId)
-                .HasConstraintName("others_profile_id_fkey");
+                .HasConstraintName("learnings_profile_id_fkey");
+        });
+
+        modelBuilder.Entity<LearningSkill>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("learning_skills_pkey");
+
+            entity.ToTable("learning_skills");
+
+            entity.HasIndex(e => e.SkillId, "idx_learning_skills_skill_id");
+
+            entity.HasIndex(e => new { e.LearningId, e.SkillId }, "uq_learning_skill").IsUnique();
+
+            entity.Property(e => e.Id)
+                .HasDefaultValueSql("gen_random_uuid()")
+                .HasColumnName("id");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
+            entity.Property(e => e.LearningId).HasColumnName("learning_id");
+            entity.Property(e => e.SkillId).HasColumnName("skill_id");
+
+            entity.HasOne(d => d.Learning).WithMany(p => p.LearningSkills)
+                .HasForeignKey(d => d.LearningId)
+                .HasConstraintName("learning_skills_learning_id_fkey");
+
+            entity.HasOne(d => d.Skill).WithMany(p => p.LearningSkills)
+                .HasForeignKey(d => d.SkillId)
+                .HasConstraintName("learning_skills_skill_id_fkey");
         });
 
         modelBuilder.Entity<Profile>(entity =>

@@ -10,8 +10,8 @@ namespace Portafolio.Application.Services
         ICategorySkillRepository categorySkillRepository,
         IExperienceRepository experienceRepository,
         IProjectSkillRepository projectSkillRepository,
-        IAdditionalSkillRepository additionalSkillRepository,
-        IOtherRepository otherRepository
+        ILearningSkillRepository learningSkillRepository,
+        IAdditionalRepository additionalRepository
         ) : ICurriculumService
     {
 
@@ -28,8 +28,8 @@ namespace Portafolio.Application.Services
             var categorySkill = await categorySkillRepository.GetByProfileIdAsync(id);
             var experience = await experienceRepository.GetByProfileIdAsync(id);
             var projectSkill = await projectSkillRepository.GetByProfileIdAsync(id);
-            var additionalSkill = await additionalSkillRepository.GetByProfileIdAsync(id);
-            var other = await otherRepository.GetByProfileIdAsync(id);
+            var learningSkill = await learningSkillRepository.GetByProfileIdAsync(id);
+            var additional = await additionalRepository.GetByProfileIdAsync(id);
 
             return new CurriculumDto
             {
@@ -39,8 +39,8 @@ namespace Portafolio.Application.Services
                 CategorySkill = categorySkill,
                 Experience = experience,
                 ProjectSkill = projectSkill,
-                AdditionalSkill = additionalSkill,
-                Other = other
+                LearningSkill = learningSkill,
+                Additional = additional
             };
         }
     }

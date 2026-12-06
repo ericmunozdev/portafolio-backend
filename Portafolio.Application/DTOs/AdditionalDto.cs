@@ -1,6 +1,6 @@
-﻿namespace Portafolio.Application.DTOs
+namespace Portafolio.Application.DTOs
 {
-    public class OtherDto
+    public class AdditionalDto
     {
         public string Text { get; set; } = string.Empty;
 

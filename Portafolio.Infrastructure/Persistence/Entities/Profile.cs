@@ -25,7 +25,7 @@ public partial class Profile
 
     public DateTime? DeletedAt { get; set; }
 
-    public virtual ICollection<AdditionalSkill> AdditionalSkills { get; set; } = new List<AdditionalSkill>();
+    public virtual ICollection<Additional> Additionals { get; set; } = new List<Additional>();
 
     public virtual ICollection<Contact> Contacts { get; set; } = new List<Contact>();
 
@@ -33,7 +33,7 @@ public partial class Profile
 
     public virtual ICollection<Experience> Experiences { get; set; } = new List<Experience>();
 
-    public virtual ICollection<Other> Others { get; set; } = new List<Other>();
+    public virtual ICollection<Learning> Learnings { get; set; } = new List<Learning>();
 
     public virtual ICollection<Project> Projects { get; set; } = new List<Project>();
 

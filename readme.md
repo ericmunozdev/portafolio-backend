@@ -5,7 +5,7 @@
 ![Entity Framework Core](https://img.shields.io/badge/EF%20Core-10.0-512BD4)
 ![Swagger](https://img.shields.io/badge/Swagger-85EA2D?logo=swagger&logoColor=black)
 
-API REST desarrollada con **ASP.NET Core 10** que expone, en una sola respuesta, toda la información de un currículum/portafolio: perfil, contactos, educación, habilidades, experiencia laboral, proyectos, conocimientos adicionales y otra información complementaria.
+API REST desarrollada con **ASP.NET Core 10** que expone, en una sola respuesta, toda la información de un currículum/portafolio: perfil, contactos, educación, habilidades, experiencia laboral, proyectos, aprendizajes e información adicional.
 
 El objetivo del proyecto es servir como backend del portafolio personal y, al mismo tiempo, aplicar de forma práctica una arquitectura por capas con patrones de diseño habituales en aplicaciones .NET.
 
@@ -28,7 +28,7 @@ Validación: `dotnet restore`, `dotnet build -c Release` (0 advertencias y 0 err
 
 - Endpoint único que compone el currículum completo de un perfil.
 - Habilidades organizadas por categoría y con jerarquía padre/hijo ilimitada.
-- Habilidades asociadas a experiencias, proyectos y conocimientos adicionales.
+- Habilidades asociadas a experiencias, proyectos y aprendizajes.
 - Respuestas mediante DTOs, sin exponer entidades de persistencia.
 - Filtrado de registros activos (soft delete) en todas las consultas.
 - Documentación interactiva con Swagger/OpenAPI.
@@ -104,8 +104,8 @@ CurriculumService  ──►  IProfileRepository
         │               ICategorySkillRepository
         │               IExperienceRepository
         │               IProjectSkillRepository
-        │               IAdditionalSkillRepository
-        │               IOtherRepository
+        │               ILearningSkillRepository
+        │               IAdditionalRepository
         ▼
 CurriculumDto (respuesta compuesta)
         │
@@ -174,8 +174,8 @@ erDiagram
     PROFILES ||--o{ EDUCATIONS : tiene
     PROFILES ||--o{ EXPERIENCES : tiene
     PROFILES ||--o{ PROJECTS : tiene
-    PROFILES ||--o{ ADDITIONAL_SKILLS : tiene
-    PROFILES ||--o{ OTHERS : tiene
+    PROFILES ||--o{ LEARNINGS : tiene
+    PROFILES ||--o{ ADDITIONAL : tiene
     PROFILES ||--o{ SKILLS_CATEGORIES : tiene
     PROFILES ||--o{ SKILLS : tiene
 
@@ -189,7 +189,8 @@ erDiagram
     PROJECTS ||--o{ PROJECT_SKILLS : compone
     SKILLS ||--o{ PROJECT_SKILLS : usada_en
 
-    SKILLS ||--o{ ADDITIONAL_SKILLS : usada_en
+    LEARNINGS ||--o{ LEARNING_SKILLS : compone
+    SKILLS ||--o{ LEARNING_SKILLS : usada_en
 ```
 
 ### Entidades principales
@@ -202,8 +203,8 @@ erDiagram
 | `Experience` / `ExperienceSkill` | Experiencia laboral y habilidades asociadas con meses de uso. |
 | `Project` / `ProjectSkill` | Proyectos y habilidades utilizadas. |
 | `SkillsCategory` / `Skill` | Categorías y habilidades con jerarquía padre/hijo. |
-| `AdditionalSkill` | Conocimientos adicionales con contenido descriptivo y skill asociada. |
-| `Other` | Información complementaria (idiomas, ubicación, disponibilidad, etc.). |
+| `Learning` / `LearningSkill` | Aprendizajes con contenido descriptivo y habilidades asociadas. |
+| `Additional` | Información complementaria (idiomas, ubicación, disponibilidad, etc.). |
 
 ---
 
@@ -224,7 +225,7 @@ GET /api/v1/curriculum/{id}
 - `200 OK`: currículum completo.
 - `404 Not Found`: el perfil no existe o está inactivo.
 
-La respuesta es un objeto `CurriculumDto` con las secciones `profile`, `contact`, `education`, `categorySkill`, `experience`, `projectSkill`, `additionalSkill` y `other`. Los nombres y tipos de cada campo se pueden consultar en Swagger.
+La respuesta es un objeto `CurriculumDto` con las secciones `profile`, `contact`, `education`, `categorySkill`, `experience`, `projectSkill`, `learningSkill` y `additional`. Los nombres y tipos de cada campo se pueden consultar en Swagger.
 
 ---
 
@@ -372,7 +373,7 @@ portafolio-backend/
 ## Estado del proyecto
 
 - [x] API de currículum completa.
-- [x] Habilidades jerárquicas por categoría, experiencia, proyecto y conocimiento adicional.
+- [x] Habilidades jerárquicas por categoría, experiencia, proyecto y aprendizaje.
 - [x] Documentación Swagger.
 - [x] CORS configurable para el frontend y certificado HTTPS de desarrollo.
 - [x] CodeQL, Dependabot y auditoría NuGet en GitHub Actions.

@@ -3,15 +3,15 @@ using System.Collections.Generic;
 
 namespace Portafolio.Infrastructure.Persistence.Entities;
 
-public partial class AdditionalSkill
+public partial class Additional
 {
     public Guid Id { get; set; }
 
     public Guid ProfileId { get; set; }
 
-    public Guid SkillId { get; set; }
+    public string Text { get; set; } = null!;
 
-    public string? Content { get; set; }
+    public string? Description { get; set; }
 
     public bool IsActive { get; set; }
 
@@ -22,6 +22,4 @@ public partial class AdditionalSkill
     public DateTime? DeletedAt { get; set; }
 
     public virtual Profile Profile { get; set; } = null!;
-
-    public virtual Skill Skill { get; set; } = null!;
 }

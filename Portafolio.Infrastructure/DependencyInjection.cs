@@ -14,8 +14,8 @@ namespace Portafolio.Infrastructure
             services.AddScoped<ICategorySkillRepository, CategorySkillRepository>();
             services.AddScoped<IExperienceRepository, ExperienceRepository>();
             services.AddScoped<IProjectSkillRepository, ProjectSkillRepository>();
-            services.AddScoped<IAdditionalSkillRepository, AdditionalSkillRepository>();
-            services.AddScoped<IOtherRepository, OtherRepository>();
+            services.AddScoped<ILearningSkillRepository, LearningSkillRepository>();
+            services.AddScoped<IAdditionalRepository, AdditionalRepository>();
 
             return services;
         }
