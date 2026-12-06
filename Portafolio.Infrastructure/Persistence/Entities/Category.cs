@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Portafolio.Infrastructure.Persistence.Entities;
 
-public partial class SkillsCategory
+public partial class Category
 {
     public Guid Id { get; set; }
 

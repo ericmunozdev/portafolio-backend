@@ -14,6 +14,8 @@ public partial class PortafolioDbContext : DbContext
 
     public virtual DbSet<Additional> Additionals { get; set; }
 
+    public virtual DbSet<Category> Categories { get; set; }
+
     public virtual DbSet<Contact> Contacts { get; set; }
 
     public virtual DbSet<Education> Educations { get; set; }
@@ -33,8 +35,6 @@ public partial class PortafolioDbContext : DbContext
     public virtual DbSet<ProjectSkill> ProjectSkills { get; set; }
 
     public virtual DbSet<Skill> Skills { get; set; }
-
-    public virtual DbSet<SkillsCategory> SkillsCategories { get; set; }
 
     public virtual DbSet<TypeContact> TypeContacts { get; set; }
 
@@ -72,6 +72,40 @@ public partial class PortafolioDbContext : DbContext
             entity.HasOne(d => d.Profile).WithMany(p => p.Additionals)
                 .HasForeignKey(d => d.ProfileId)
                 .HasConstraintName("additional_profile_id_fkey");
+        });
+
+        modelBuilder.Entity<Category>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("categories_pkey");
+
+            entity.ToTable("categories");
+
+            entity.HasIndex(e => new { e.ProfileId, e.Name }, "uq_category_name").IsUnique();
+
+            entity.Property(e => e.Id)
+                .HasDefaultValueSql("gen_random_uuid()")
+                .HasColumnName("id");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("now()")
+                .HasColumnName("created_at");
+            entity.Property(e => e.DeletedAt).HasColumnName("deleted_at");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
+            entity.Property(e => e.Name)
+                .HasMaxLength(50)
+                .HasColumnName("name");
+            entity.Property(e => e.Position)
+                .HasDefaultValue((short)1)
+                .HasColumnName("position");
+            entity.Property(e => e.ProfileId).HasColumnName("profile_id");
+            entity.Property(e => e.UpdatedAt)
+                .HasDefaultValueSql("now()")
+                .HasColumnName("updated_at");
+
+            entity.HasOne(d => d.Profile).WithMany(p => p.Categories)
+                .HasForeignKey(d => d.ProfileId)
+                .HasConstraintName("categories_profile_id_fkey");
         });
 
         modelBuilder.Entity<Contact>(entity =>
@@ -383,11 +417,12 @@ public partial class PortafolioDbContext : DbContext
 
             entity.HasIndex(e => e.ProfileId, "idx_skills_profile_id");
 
-            entity.HasIndex(e => new { e.SkillCategoryId, e.FatherId, e.Name }, "uq_skill_name").IsUnique();
+            entity.HasIndex(e => new { e.CategoryId, e.FatherId, e.Name }, "uq_skill_name").IsUnique();
 
             entity.Property(e => e.Id)
                 .HasDefaultValueSql("gen_random_uuid()")
                 .HasColumnName("id");
+            entity.Property(e => e.CategoryId).HasColumnName("category_id");
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnName("created_at");
@@ -409,10 +444,13 @@ public partial class PortafolioDbContext : DbContext
             entity.Property(e => e.ShortName)
                 .HasMaxLength(10)
                 .HasColumnName("short_name");
-            entity.Property(e => e.SkillCategoryId).HasColumnName("skill_category_id");
             entity.Property(e => e.UpdatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnName("updated_at");
+
+            entity.HasOne(d => d.Category).WithMany(p => p.Skills)
+                .HasForeignKey(d => d.CategoryId)
+                .HasConstraintName("skills_category_id_fkey");
 
             entity.HasOne(d => d.Father).WithMany(p => p.InverseFather)
                 .HasForeignKey(d => d.FatherId)
@@ -422,44 +460,6 @@ public partial class PortafolioDbContext : DbContext
             entity.HasOne(d => d.Profile).WithMany(p => p.Skills)
                 .HasForeignKey(d => d.ProfileId)
                 .HasConstraintName("skills_profile_id_fkey");
-
-            entity.HasOne(d => d.SkillCategory).WithMany(p => p.Skills)
-                .HasForeignKey(d => d.SkillCategoryId)
-                .HasConstraintName("skills_skill_category_id_fkey");
-        });
-
-        modelBuilder.Entity<SkillsCategory>(entity =>
-        {
-            entity.HasKey(e => e.Id).HasName("skills_categories_pkey");
-
-            entity.ToTable("skills_categories");
-
-            entity.HasIndex(e => new { e.ProfileId, e.Name }, "uq_skill_category_name").IsUnique();
-
-            entity.Property(e => e.Id)
-                .HasDefaultValueSql("gen_random_uuid()")
-                .HasColumnName("id");
-            entity.Property(e => e.CreatedAt)
-                .HasDefaultValueSql("now()")
-                .HasColumnName("created_at");
-            entity.Property(e => e.DeletedAt).HasColumnName("deleted_at");
-            entity.Property(e => e.IsActive)
-                .HasDefaultValue(true)
-                .HasColumnName("is_active");
-            entity.Property(e => e.Name)
-                .HasMaxLength(50)
-                .HasColumnName("name");
-            entity.Property(e => e.Position)
-                .HasDefaultValue((short)1)
-                .HasColumnName("position");
-            entity.Property(e => e.ProfileId).HasColumnName("profile_id");
-            entity.Property(e => e.UpdatedAt)
-                .HasDefaultValueSql("now()")
-                .HasColumnName("updated_at");
-
-            entity.HasOne(d => d.Profile).WithMany(p => p.SkillsCategories)
-                .HasForeignKey(d => d.ProfileId)
-                .HasConstraintName("skills_categories_profile_id_fkey");
         });
 
         modelBuilder.Entity<TypeContact>(entity =>

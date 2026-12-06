@@ -27,6 +27,8 @@ public partial class Profile
 
     public virtual ICollection<Additional> Additionals { get; set; } = new List<Additional>();
 
+    public virtual ICollection<Category> Categories { get; set; } = new List<Category>();
+
     public virtual ICollection<Contact> Contacts { get; set; } = new List<Contact>();
 
     public virtual ICollection<Education> Educations { get; set; } = new List<Education>();
@@ -38,6 +40,4 @@ public partial class Profile
     public virtual ICollection<Project> Projects { get; set; } = new List<Project>();
 
     public virtual ICollection<Skill> Skills { get; set; } = new List<Skill>();
-
-    public virtual ICollection<SkillsCategory> SkillsCategories { get; set; } = new List<SkillsCategory>();
 }

@@ -9,7 +9,7 @@ public partial class Skill
 
     public Guid ProfileId { get; set; }
 
-    public Guid SkillCategoryId { get; set; }
+    public Guid CategoryId { get; set; }
 
     public Guid? FatherId { get; set; }
 
@@ -29,6 +29,8 @@ public partial class Skill
 
     public DateTime? DeletedAt { get; set; }
 
+    public virtual Category Category { get; set; } = null!;
+
     public virtual ICollection<ExperienceSkill> ExperienceSkills { get; set; } = new List<ExperienceSkill>();
 
     public virtual Skill? Father { get; set; }
@@ -40,6 +42,4 @@ public partial class Skill
     public virtual Profile Profile { get; set; } = null!;
 
     public virtual ICollection<ProjectSkill> ProjectSkills { get; set; } = new List<ProjectSkill>();
-
-    public virtual SkillsCategory SkillCategory { get; set; } = null!;
 }
