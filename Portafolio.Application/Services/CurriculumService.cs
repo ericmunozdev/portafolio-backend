@@ -15,6 +15,17 @@ namespace Portafolio.Application.Services
         ) : ICurriculumService
     {
 
+        public async Task<CurriculumDto?> GetAsync()
+        {
+            var profile = await profileRepository.GetFirstAsync();
+            if (profile == null)
+            {
+                return null;
+            }
+
+            return await BuildCurriculumAsync(profile);
+        }
+
         public async Task<CurriculumDto?> GetByIdAsync(Guid id)
         {
             var profile = await profileRepository.GetByIdAsync(id);
@@ -22,6 +33,13 @@ namespace Portafolio.Application.Services
             {
                 return null;
             }
+
+            return await BuildCurriculumAsync(profile);
+        }
+
+        private async Task<CurriculumDto> BuildCurriculumAsync(ProfileDto profile)
+        {
+            var id = profile.Id;
 
             var contact = await contactRepository.GetByProfileIdAsync(id);
             var education = await educationRepository.GetByProfileIdAsync(id);

@@ -92,7 +92,7 @@ Esto permite que la lógica de aplicación no dependa de la base de datos y que 
 ### Flujo de una petición
 
 ```text
-HTTP GET /api/v1/curriculum/{id}
+HTTP GET /api/v1/curriculum
         │
         ▼
 CurriculumController
@@ -209,7 +209,24 @@ erDiagram
 
 ## API
 
-### Obtener el currículum de un perfil
+### Obtener el currículum
+
+```http
+GET /api/v1/curriculum
+```
+
+Devuelve el primer perfil activo ordenado por `created_at` (con `id` como desempate) y compone todas sus secciones asociadas.
+
+**Respuestas**
+
+- `200 OK`: currículum completo.
+- `404 Not Found`: no hay ningún perfil activo.
+
+La respuesta es un objeto `CurriculumDto` con las secciones `profile`, `contact`, `education`, `category`, `experience`, `project`, `learning` y `additional`. Los nombres y tipos de cada campo se pueden consultar en Swagger.
+
+La respuesta se cachea en memoria durante 60 segundos por ruta y cabecera `Origin`. El caché usa la etiqueta `curriculum`, de modo que futuros endpoints de escritura puedan invalidarla con `IOutputCacheStore.EvictByTagAsync("curriculum", ...)`.
+
+### Obtener el currículum de un perfil específico
 
 ```http
 GET /api/v1/curriculum/{id}
@@ -219,12 +236,12 @@ GET /api/v1/curriculum/{id}
 |---|---|---|
 | `id` | `Guid` | Identificador del perfil. |
 
+Se mantiene para escenarios con más de un currículum. Aplica el mismo caché que el endpoint anterior.
+
 **Respuestas**
 
 - `200 OK`: currículum completo.
 - `404 Not Found`: el perfil no existe o está inactivo.
-
-La respuesta es un objeto `CurriculumDto` con las secciones `profile`, `contact`, `education`, `category`, `experience`, `project`, `learning` y `additional`. Los nombres y tipos de cada campo se pueden consultar en Swagger.
 
 ---
 
@@ -291,7 +308,7 @@ El perfil `https` de `launchSettings.json` expone `https://localhost:7184`. Si e
 dotnet dev-certs https --trust
 ```
 
-El estado se comprueba con `dotnet dev-certs https --check --trust`. El frontend apunta a `https://localhost:7184/api/v1/Curriculum/{id}` desde su `public/config.json`; con `dataSource: "fallback"` sigue mostrando el JSON local si falta el certificado o la API no está arrancada.
+El estado se comprueba con `dotnet dev-certs https --check --trust`. El frontend apunta a `https://localhost:7184/api/v1/Curriculum` desde su `public/config.json`; con `dataSource: "fallback"` sigue mostrando el JSON local si falta el certificado o la API no está arrancada.
 
 ---
 

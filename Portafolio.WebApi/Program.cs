@@ -1,5 +1,6 @@
 using Portafolio.Application;
 using Portafolio.Infrastructure;
+using Portafolio.WebApi.Controllers.V1;
 using Portafolio.WebApi.Extensions;
 
 const string corsPolicy = "corspolicy";
@@ -19,6 +20,15 @@ builder.Services.AddDbContextExtensions(builder.Configuration);
 builder.Services.AddSwaggerExtensions(builder.Configuration);
 builder.Services.AddCorsExtensions(builder.Configuration, corsPolicy);
 
+// Cachea en memoria la respuesta del currículum para no consultar la base en cada visita.
+builder.Services.AddOutputCache(options =>
+{
+    options.AddPolicy(CurriculumController.CachePolicy, policy => policy
+        .Expire(TimeSpan.FromSeconds(60))
+        .SetVaryByHeader("Origin")
+        .Tag("curriculum"));
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -31,6 +41,8 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseCors(corsPolicy);
+
+app.UseOutputCache();
 
 app.UseAuthorization();
 
