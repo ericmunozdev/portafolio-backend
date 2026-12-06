@@ -11,13 +11,6 @@ namespace Portafolio.Infrastructure.Common
             return Build(skillList, null);
         }
 
-        public static List<SkillDto> BuildSubtree(IEnumerable<Skill> skills, Guid rootId)
-        {
-            var skillList = skills.ToList();
-            var root = skillList.FirstOrDefault(s => s.Id == rootId);
-            return root is null ? [] : [BuildNode(skillList, root)];
-        }
-
         private static List<SkillDto> Build(IReadOnlyCollection<Skill> skills, Guid? fatherId)
         {
             return skills

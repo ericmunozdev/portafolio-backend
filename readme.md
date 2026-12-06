@@ -154,7 +154,6 @@ Las entidades incluyen `IsActive` y `DeletedAt`. Las consultas filtran siempre p
 `Skill` se relaciona consigo misma mediante `FatherId`. El helper `SkillTreeBuilder` (en `Infrastructure/Common`) transforma una lista plana de skills en un árbol de `SkillDto`:
 
 - `Build(skills)` construye el árbol desde las raíces (`FatherId == null`).
-- `BuildSubtree(skills, rootId)` construye el árbol desde una skill concreta, incluyendo a sus descendientes.
 
 Se ubica en `Infrastructure` porque trabaja con la entidad de persistencia `Skill`; ponerlo en `Application` obligaría a esa capa a depender de EF Core.
 
