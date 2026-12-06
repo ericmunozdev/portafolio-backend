@@ -11,10 +11,10 @@ namespace Portafolio.Infrastructure
             services.AddScoped<IProfileRepository, ProfileRepository>();
             services.AddScoped<IContactRepository, ContactRepository>();
             services.AddScoped<IEducationRepository, EducationRepository>();
-            services.AddScoped<ICategorySkillRepository, CategorySkillRepository>();
+            services.AddScoped<ICategoryRepository, CategoryRepository>();
             services.AddScoped<IExperienceRepository, ExperienceRepository>();
-            services.AddScoped<IProjectSkillRepository, ProjectSkillRepository>();
-            services.AddScoped<ILearningSkillRepository, LearningSkillRepository>();
+            services.AddScoped<IProjectRepository, ProjectRepository>();
+            services.AddScoped<ILearningRepository, LearningRepository>();
             services.AddScoped<IAdditionalRepository, AdditionalRepository>();
 
             return services;

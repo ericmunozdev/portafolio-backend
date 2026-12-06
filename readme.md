@@ -101,10 +101,10 @@ CurriculumController
 CurriculumService  ──►  IProfileRepository
         │               IContactRepository
         │               IEducationRepository
-        │               ICategorySkillRepository
+        │               ICategoryRepository
         │               IExperienceRepository
-        │               IProjectSkillRepository
-        │               ILearningSkillRepository
+        │               IProjectRepository
+        │               ILearningRepository
         │               IAdditionalRepository
         ▼
 CurriculumDto (respuesta compuesta)
@@ -176,11 +176,11 @@ erDiagram
     PROFILES ||--o{ PROJECTS : tiene
     PROFILES ||--o{ LEARNINGS : tiene
     PROFILES ||--o{ ADDITIONAL : tiene
-    PROFILES ||--o{ SKILLS_CATEGORIES : tiene
+    PROFILES ||--o{ CATEGORIES : tiene
     PROFILES ||--o{ SKILLS : tiene
 
     TYPE_CONTACTS ||--o{ CONTACTS : clasifica
-    SKILLS_CATEGORIES ||--o{ SKILLS : agrupa
+    CATEGORIES ||--o{ SKILLS : agrupa
     SKILLS ||--o{ SKILLS : padre_hijo
 
     EXPERIENCES ||--o{ EXPERIENCE_SKILLS : compone
@@ -202,7 +202,7 @@ erDiagram
 | `Education` | Formación académica y certificaciones. |
 | `Experience` / `ExperienceSkill` | Experiencia laboral y habilidades asociadas con meses de uso. |
 | `Project` / `ProjectSkill` | Proyectos y habilidades utilizadas. |
-| `SkillsCategory` / `Skill` | Categorías y habilidades con jerarquía padre/hijo. |
+| `Category` / `Skill` | Categorías y habilidades con jerarquía padre/hijo. |
 | `Learning` / `LearningSkill` | Aprendizajes con contenido descriptivo y habilidades asociadas. |
 | `Additional` | Información complementaria (idiomas, ubicación, disponibilidad, etc.). |
 
@@ -225,7 +225,7 @@ GET /api/v1/curriculum/{id}
 - `200 OK`: currículum completo.
 - `404 Not Found`: el perfil no existe o está inactivo.
 
-La respuesta es un objeto `CurriculumDto` con las secciones `profile`, `contact`, `education`, `categorySkill`, `experience`, `projectSkill`, `learningSkill` y `additional`. Los nombres y tipos de cada campo se pueden consultar en Swagger.
+La respuesta es un objeto `CurriculumDto` con las secciones `profile`, `contact`, `education`, `category`, `experience`, `project`, `learning` y `additional`. Los nombres y tipos de cada campo se pueden consultar en Swagger.
 
 ---
 

@@ -7,10 +7,10 @@ namespace Portafolio.Application.Services
         IProfileRepository profileRepository,
         IContactRepository contactRepository,
         IEducationRepository educationRepository,
-        ICategorySkillRepository categorySkillRepository,
+        ICategoryRepository categoryRepository,
         IExperienceRepository experienceRepository,
-        IProjectSkillRepository projectSkillRepository,
-        ILearningSkillRepository learningSkillRepository,
+        IProjectRepository projectRepository,
+        ILearningRepository learningRepository,
         IAdditionalRepository additionalRepository
         ) : ICurriculumService
     {
@@ -25,10 +25,10 @@ namespace Portafolio.Application.Services
 
             var contact = await contactRepository.GetByProfileIdAsync(id);
             var education = await educationRepository.GetByProfileIdAsync(id);
-            var categorySkill = await categorySkillRepository.GetByProfileIdAsync(id);
+            var category = await categoryRepository.GetByProfileIdAsync(id);
             var experience = await experienceRepository.GetByProfileIdAsync(id);
-            var projectSkill = await projectSkillRepository.GetByProfileIdAsync(id);
-            var learningSkill = await learningSkillRepository.GetByProfileIdAsync(id);
+            var project = await projectRepository.GetByProfileIdAsync(id);
+            var learning = await learningRepository.GetByProfileIdAsync(id);
             var additional = await additionalRepository.GetByProfileIdAsync(id);
 
             return new CurriculumDto
@@ -36,10 +36,10 @@ namespace Portafolio.Application.Services
                 Profile = profile,
                 Contact = contact,
                 Education = education,
-                CategorySkill = categorySkill,
+                Category = category,
                 Experience = experience,
-                ProjectSkill = projectSkill,
-                LearningSkill = learningSkill,
+                Project = project,
+                Learning = learning,
                 Additional = additional
             };
         }

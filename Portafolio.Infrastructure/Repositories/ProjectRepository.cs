@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Portafolio.Application.DTOs;
 using Portafolio.Application.Interfaces;
 using Portafolio.Infrastructure.Common;
@@ -6,9 +6,9 @@ using Portafolio.Infrastructure.Persistence.Contexts;
 
 namespace Portafolio.Infrastructure.Repositories
 {
-    public class ProjectSkillRepository(PortafolioDbContext context) : IProjectSkillRepository
+    public class ProjectRepository(PortafolioDbContext context) : IProjectRepository
     {
-        public async Task<List<ProjectSkillDto>> GetByProfileIdAsync(Guid profileId)
+        public async Task<List<ProjectDto>> GetByProfileIdAsync(Guid profileId)
         {
             var projects = await context.Projects
                 .AsNoTracking()
@@ -18,9 +18,9 @@ namespace Portafolio.Infrastructure.Repositories
                 .ToListAsync();
 
             return projects
-                .Select(x => new ProjectSkillDto
+                .Select(x => new ProjectDto
                 {
-                    Project = x.Content,
+                    Content = x.Content,
                     Skills = SkillTreeBuilder.Build(
                         x.ProjectSkills.Where(ps => ps.Skill.IsActive).Select(ps => ps.Skill)
                     )

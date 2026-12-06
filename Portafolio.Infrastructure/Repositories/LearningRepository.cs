@@ -6,9 +6,9 @@ using Portafolio.Infrastructure.Persistence.Contexts;
 
 namespace Portafolio.Infrastructure.Repositories
 {
-    public class LearningSkillRepository(PortafolioDbContext context) : ILearningSkillRepository
+    public class LearningRepository(PortafolioDbContext context) : ILearningRepository
     {
-        public async Task<List<LearningSkillDto>> GetByProfileIdAsync(Guid profileId)
+        public async Task<List<LearningDto>> GetByProfileIdAsync(Guid profileId)
         {
             var learnings = await context.Learnings
                 .AsNoTracking()
@@ -18,9 +18,9 @@ namespace Portafolio.Infrastructure.Repositories
                 .ToListAsync();
 
             return learnings
-                .Select(x => new LearningSkillDto
+                .Select(x => new LearningDto
                 {
-                    Learning = x.Content,
+                    Content = x.Content,
                     Skills = SkillTreeBuilder.Build(
                         x.LearningSkills.Where(ls => ls.Skill.IsActive).Select(ls => ls.Skill)
                     )

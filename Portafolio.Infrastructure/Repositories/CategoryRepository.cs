@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Portafolio.Application.DTOs;
 using Portafolio.Application.Interfaces;
 using Portafolio.Infrastructure.Common;
@@ -6,11 +6,11 @@ using Portafolio.Infrastructure.Persistence.Contexts;
 
 namespace Portafolio.Infrastructure.Repositories
 {
-    public class CategorySkillRepository(PortafolioDbContext context) : ICategorySkillRepository
+    public class CategoryRepository(PortafolioDbContext context) : ICategoryRepository
     {
-        public async Task<List<CategorySkillDto>> GetByProfileIdAsync(Guid profileId)
+        public async Task<List<CategoryDto>> GetByProfileIdAsync(Guid profileId)
         {
-            var categories = await context.SkillsCategories
+            var categories = await context.Categories
                 .AsNoTracking()
                 .Where(x => x.ProfileId == profileId && x.IsActive)
                 .Include(x => x.Skills.Where(s => s.IsActive))
@@ -19,9 +19,9 @@ namespace Portafolio.Infrastructure.Repositories
             return categories
                 .OrderBy(x => x.Position)
                 .ThenBy(x => x.Name, CurriculumComparers.Spanish)
-                .Select(x => new CategorySkillDto
+                .Select(x => new CategoryDto
                 {
-                    Category = x.Name,
+                    Name = x.Name,
                     Position = x.Position,
                     Skills = SkillTreeBuilder.Build(x.Skills)
                 })
