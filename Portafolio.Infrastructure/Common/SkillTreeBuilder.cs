@@ -7,28 +7,43 @@ namespace Portafolio.Infrastructure.Common
     {
         public static List<SkillDto> Build(IEnumerable<Skill> skills)
         {
-            var skillList = skills.ToList();
-            return Build(skillList, null);
+            return Build(skills, new Dictionary<Guid, short>());
         }
 
-        private static List<SkillDto> Build(IReadOnlyCollection<Skill> skills, Guid? fatherId)
+        public static List<SkillDto> Build(
+            IEnumerable<Skill> skills,
+            IReadOnlyDictionary<Guid, short> monthsExperience)
+        {
+            var skillList = skills.ToList();
+            return Build(skillList, null, monthsExperience);
+        }
+
+        private static List<SkillDto> Build(
+            IReadOnlyCollection<Skill> skills,
+            Guid? fatherId,
+            IReadOnlyDictionary<Guid, short> monthsExperience)
         {
             return skills
                 .Where(s => s.FatherId == fatherId)
                 .OrderBy(s => s.Name, CurriculumComparers.Spanish)
-                .Select(s => BuildNode(skills, s))
+                .Select(s => BuildNode(skills, s, monthsExperience))
                 .ToList();
         }
 
-        private static SkillDto BuildNode(IReadOnlyCollection<Skill> skills, Skill skill)
+        private static SkillDto BuildNode(
+            IReadOnlyCollection<Skill> skills,
+            Skill skill,
+            IReadOnlyDictionary<Guid, short> monthsExperience)
         {
             return new SkillDto
             {
+                Id = skill.Id,
                 Icon = skill.Icon,
                 ShortName = skill.ShortName,
                 Name = skill.Name,
                 IsVisible = skill.IsVisible,
-                Children = Build(skills, skill.Id)
+                MonthsExperience = monthsExperience.TryGetValue(skill.Id, out var months) ? months : (short)0,
+                Children = Build(skills, skill.Id, monthsExperience)
             };
         }
     }

@@ -224,6 +224,8 @@ Devuelve el primer perfil activo ordenado por `created_at` (con `id` como desemp
 
 La respuesta es un objeto `CurriculumDto` con las secciones `profile`, `contact`, `education`, `category`, `experience`, `project`, `learning` y `additional`. Los nombres y tipos de cada campo se pueden consultar en Swagger.
 
+Cada skill expone el campo numérico `monthsExperience`. En `category` representa el total calculado en memoria sumando todas sus relaciones activas con experiencias y proyectos; en `experience` y `project` representa los meses de la relación correspondiente. Las skills sin relaciones devuelven `0` en `category` y este cálculo no agrega consultas a la base de datos.
+
 La respuesta se cachea en memoria durante 60 segundos por ruta y cabecera `Origin`. El caché usa la etiqueta `curriculum`, de modo que futuros endpoints de escritura puedan invalidarla con `IOutputCacheStore.EvictByTagAsync("curriculum", ...)`.
 
 ### Obtener el currículum de un perfil específico

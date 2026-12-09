@@ -19,17 +19,25 @@ namespace Portafolio.Infrastructure.Repositories
                 .ToListAsync();
 
             return experiences
-                .Select(x => new ExperienceDto
+                .Select(x =>
                 {
-                    Company = x.Company,
-                    Role = x.Role,
-                    StartDate = x.StartDate.ToString("MMM yyyy"),
-                    EndDate = x.EndDate.HasValue ? x.EndDate.Value.ToString("MMM yyyy") : string.Empty,
-                    Responsibility = x.Responsibility,
-                    IsCollapse = x.IsCollapse,
-                    Skills = SkillTreeBuilder.Build(
-                        x.ExperienceSkills.Where(es => es.Skill.IsActive).Select(es => es.Skill)
-                    )
+                    var experienceSkills = x.ExperienceSkills
+                        .Where(es => es.IsActive && es.Skill.IsActive)
+                        .ToList();
+
+                    return new ExperienceDto
+                    {
+                        Company = x.Company,
+                        Role = x.Role,
+                        StartDate = x.StartDate.ToString("MMM yyyy").ToUpper(),
+                        EndDate = x.EndDate.HasValue ? x.EndDate.Value.ToString("MMM yyyy").ToUpper() : string.Empty,
+                        Responsibility = x.Responsibility,
+                        IsCollapse = x.IsCollapse,
+                        Skills = SkillTreeBuilder.Build(
+                            experienceSkills.Select(es => es.Skill),
+                            experienceSkills.ToDictionary(es => es.SkillId, es => es.MonthsExperience)
+                        )
+                    };
                 }).ToList();
         }
     }

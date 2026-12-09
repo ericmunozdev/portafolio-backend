@@ -18,12 +18,20 @@ namespace Portafolio.Infrastructure.Repositories
                 .ToListAsync();
 
             return projects
-                .Select(x => new ProjectDto
+                .Select(x =>
                 {
-                    Content = x.Content,
-                    Skills = SkillTreeBuilder.Build(
-                        x.ProjectSkills.Where(ps => ps.Skill.IsActive).Select(ps => ps.Skill)
-                    )
+                    var projectSkills = x.ProjectSkills
+                        .Where(ps => ps.IsActive && ps.Skill.IsActive)
+                        .ToList();
+
+                    return new ProjectDto
+                    {
+                        Content = x.Content,
+                        Skills = SkillTreeBuilder.Build(
+                            projectSkills.Select(ps => ps.Skill),
+                            projectSkills.ToDictionary(ps => ps.SkillId, ps => ps.MonthsExperience)
+                        )
+                    };
                 }).ToList();
         }
     }
