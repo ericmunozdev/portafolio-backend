@@ -15,6 +15,8 @@ public partial class Education
 
     public short? GraduationYear { get; set; }
 
+    public bool IsCertification { get; set; }
+
     public bool IsActive { get; set; }
 
     public DateTime CreatedAt { get; set; }

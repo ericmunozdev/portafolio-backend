@@ -7,5 +7,7 @@
         public string Institution { get; set; } = string.Empty;
 
         public short? GraduationYear { get; set; }
+
+        public bool IsCertification { get; set; }
     }
 }

@@ -17,7 +17,8 @@ namespace Portafolio.Infrastructure.Repositories
                 {
                     Title = x.Title,
                     Institution = x.Institution,
-                    GraduationYear = x.GraduationYear
+                    GraduationYear = x.GraduationYear,
+                    IsCertification = x.IsCertification
                 })
                 .ToListAsync();
         }
