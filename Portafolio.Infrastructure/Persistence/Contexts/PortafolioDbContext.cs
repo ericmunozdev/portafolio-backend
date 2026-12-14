@@ -36,6 +36,8 @@ public partial class PortafolioDbContext : DbContext
 
     public virtual DbSet<Skill> Skills { get; set; }
 
+    public virtual DbSet<StateProyect> StateProyects { get; set; }
+
     public virtual DbSet<TypeContact> TypeContacts { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -359,24 +361,38 @@ public partial class PortafolioDbContext : DbContext
             entity.Property(e => e.Id)
                 .HasDefaultValueSql("gen_random_uuid()")
                 .HasColumnName("id");
-            entity.Property(e => e.Content)
-                .HasMaxLength(255)
-                .HasColumnName("content");
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnName("created_at");
             entity.Property(e => e.DeletedAt).HasColumnName("deleted_at");
+            entity.Property(e => e.Description)
+                .HasMaxLength(255)
+                .HasColumnName("description");
             entity.Property(e => e.IsActive)
                 .HasDefaultValue(true)
                 .HasColumnName("is_active");
             entity.Property(e => e.ProfileId).HasColumnName("profile_id");
+            entity.Property(e => e.RepositoryUrl)
+                .HasMaxLength(255)
+                .HasColumnName("repository_url");
+            entity.Property(e => e.StateProyectId).HasColumnName("state_proyect_id");
+            entity.Property(e => e.Title)
+                .HasMaxLength(50)
+                .HasColumnName("title");
             entity.Property(e => e.UpdatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnName("updated_at");
+            entity.Property(e => e.WebsiteUrl)
+                .HasMaxLength(255)
+                .HasColumnName("website_url");
 
             entity.HasOne(d => d.Profile).WithMany(p => p.Projects)
                 .HasForeignKey(d => d.ProfileId)
                 .HasConstraintName("projects_profile_id_fkey");
+
+            entity.HasOne(d => d.StateProyect).WithMany(p => p.Projects)
+                .HasForeignKey(d => d.StateProyectId)
+                .HasConstraintName("projects_state_proyect_id_fkey");
         });
 
         modelBuilder.Entity<ProjectSkill>(entity =>
@@ -461,6 +477,29 @@ public partial class PortafolioDbContext : DbContext
             entity.HasOne(d => d.Profile).WithMany(p => p.Skills)
                 .HasForeignKey(d => d.ProfileId)
                 .HasConstraintName("skills_profile_id_fkey");
+        });
+
+        modelBuilder.Entity<StateProyect>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("state_proyects_pkey");
+
+            entity.ToTable("state_proyects");
+
+            entity.Property(e => e.Id)
+                .HasDefaultValueSql("gen_random_uuid()")
+                .HasColumnName("id");
+            entity.Property(e => e.Code)
+                .HasMaxLength(50)
+                .HasColumnName("code");
+            entity.Property(e => e.Icon)
+                .HasMaxLength(50)
+                .HasColumnName("icon");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("is_active");
+            entity.Property(e => e.Name)
+                .HasMaxLength(50)
+                .HasColumnName("name");
         });
 
         modelBuilder.Entity<TypeContact>(entity =>

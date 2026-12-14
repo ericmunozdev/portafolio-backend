@@ -2,7 +2,20 @@ namespace Portafolio.Application.DTOs
 {
     public class ProjectDto
     {
-        public string Content { get; set; } = string.Empty;
+        public string? StateIcon { get; set; }
+
+        public string StateCode { get; set; } = string.Empty;
+
+        public string StateName { get; set; } = string.Empty;
+
+        public string Title { get; set; } = string.Empty;
+
+        public string Description { get; set; } = string.Empty;
+
+        public string? WebsiteUrl { get; set; }
+
+        public string? RepositoryUrl { get; set; }
+
         public List<SkillDto> Skills { get; set; } = [];
     }
 }

@@ -13,6 +13,7 @@ namespace Portafolio.Infrastructure.Repositories
             var projects = await context.Projects
                 .AsNoTracking()
                 .Where(x => x.ProfileId == profileId && x.IsActive)
+                .Include(x => x.StateProyect)
                 .Include(x => x.ProjectSkills.Where(ps => ps.IsActive))
                 .ThenInclude(ps => ps.Skill)
                 .ToListAsync();
@@ -26,7 +27,13 @@ namespace Portafolio.Infrastructure.Repositories
 
                     return new ProjectDto
                     {
-                        Content = x.Content,
+                        StateIcon = x.StateProyect.Icon,
+                        StateCode = x.StateProyect.Code,
+                        StateName = x.StateProyect.Name,
+                        Title = x.Title,
+                        Description = x.Description,
+                        WebsiteUrl = x.WebsiteUrl,
+                        RepositoryUrl = x.RepositoryUrl,
                         Skills = SkillTreeBuilder.Build(
                             projectSkills.Select(ps => ps.Skill),
                             projectSkills.ToDictionary(ps => ps.SkillId, ps => ps.MonthsExperience)
