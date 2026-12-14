@@ -15,6 +15,8 @@ public partial class Contact
 
     public string Value { get; set; } = null!;
 
+    public string? Url { get; set; }
+
     public short Position { get; set; }
 
     public bool IsActive { get; set; }

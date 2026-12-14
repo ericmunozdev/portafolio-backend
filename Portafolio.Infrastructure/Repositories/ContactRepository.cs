@@ -19,7 +19,8 @@ namespace Portafolio.Infrastructure.Repositories
                     TypeName = x.TypeContact.Name,
                     DisplayName = x.DisplayName,
                     Value = x.Value,
-                    Position = x.Position
+                    Position = x.Position,
+                    Url = x.Url
                 })
                 .ToListAsync();
         }

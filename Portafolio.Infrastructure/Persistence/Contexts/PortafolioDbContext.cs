@@ -141,6 +141,9 @@ public partial class PortafolioDbContext : DbContext
             entity.Property(e => e.UpdatedAt)
                 .HasDefaultValueSql("now()")
                 .HasColumnName("updated_at");
+            entity.Property(e => e.Url)
+                .HasMaxLength(255)
+                .HasColumnName("url");
             entity.Property(e => e.Value)
                 .HasMaxLength(255)
                 .HasColumnName("value");

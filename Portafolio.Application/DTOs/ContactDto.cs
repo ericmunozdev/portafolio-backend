@@ -11,5 +11,7 @@
         public string Value { get; set; } = string.Empty;
         
         public short Position { get; set; }
+
+        public string? Url { get; set; }
     }
 }
