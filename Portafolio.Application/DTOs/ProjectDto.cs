@@ -8,6 +8,8 @@ namespace Portafolio.Application.DTOs
 
         public string StateName { get; set; } = string.Empty;
 
+        public short StatePosition { get; set; }
+
         public string Title { get; set; } = string.Empty;
 
         public string Description { get; set; } = string.Empty;

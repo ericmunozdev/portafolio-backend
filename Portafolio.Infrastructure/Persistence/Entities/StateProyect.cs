@@ -13,6 +13,8 @@ public partial class StateProyect
 
     public string Name { get; set; } = null!;
 
+    public short Position { get; set; }
+
     public bool IsActive { get; set; }
 
     public virtual ICollection<Project> Projects { get; set; } = new List<Project>();

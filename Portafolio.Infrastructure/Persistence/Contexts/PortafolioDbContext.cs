@@ -503,6 +503,9 @@ public partial class PortafolioDbContext : DbContext
             entity.Property(e => e.Name)
                 .HasMaxLength(50)
                 .HasColumnName("name");
+            entity.Property(e => e.Position)
+                .HasDefaultValue((short)1)
+                .HasColumnName("position");
         });
 
         modelBuilder.Entity<TypeContact>(entity =>

@@ -16,6 +16,7 @@ namespace Portafolio.Infrastructure.Repositories
                 .Include(x => x.StateProyect)
                 .Include(x => x.ProjectSkills.Where(ps => ps.IsActive))
                 .ThenInclude(ps => ps.Skill)
+                .OrderBy(x => x.StateProyect.Position)
                 .ToListAsync();
 
             return projects
@@ -30,6 +31,7 @@ namespace Portafolio.Infrastructure.Repositories
                         StateIcon = x.StateProyect.Icon,
                         StateCode = x.StateProyect.Code,
                         StateName = x.StateProyect.Name,
+                        StatePosition = x.StateProyect.Position,
                         Title = x.Title,
                         Description = x.Description,
                         WebsiteUrl = x.WebsiteUrl,
