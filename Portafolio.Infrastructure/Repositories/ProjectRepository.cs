@@ -28,10 +28,10 @@ namespace Portafolio.Infrastructure.Repositories
 
                     return new ProjectDto
                     {
-                        StateIcon = x.StateProyect.Icon,
                         StateCode = x.StateProyect.Code,
                         StateName = x.StateProyect.Name,
                         StatePosition = x.StateProyect.Position,
+                        Icon = x.Icon,
                         Title = x.Title,
                         Description = x.Description,
                         WebsiteUrl = x.WebsiteUrl,

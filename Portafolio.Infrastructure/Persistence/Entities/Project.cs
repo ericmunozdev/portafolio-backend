@@ -11,6 +11,8 @@ public partial class Project
 
     public Guid StateProyectId { get; set; }
 
+    public string? Icon { get; set; }
+
     public string Title { get; set; } = null!;
 
     public string Description { get; set; } = null!;
