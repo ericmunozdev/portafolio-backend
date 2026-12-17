@@ -18,7 +18,8 @@ namespace Portafolio.Infrastructure.Repositories
                     Title = x.Title,
                     Institution = x.Institution,
                     GraduationYear = x.GraduationYear,
-                    IsCertification = x.IsCertification
+                    IsCertification = x.IsCertification,
+                    IsHighlighted = x.IsHighlighted
                 })
                 .ToListAsync();
         }

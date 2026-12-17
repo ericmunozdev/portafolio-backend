@@ -180,6 +180,7 @@ public partial class PortafolioDbContext : DbContext
                 .HasDefaultValue(true)
                 .HasColumnName("is_active");
             entity.Property(e => e.IsCertification).HasColumnName("is_certification");
+            entity.Property(e => e.IsHighlighted).HasColumnName("is_highlighted");
             entity.Property(e => e.ProfileId).HasColumnName("profile_id");
             entity.Property(e => e.Title)
                 .HasMaxLength(255)

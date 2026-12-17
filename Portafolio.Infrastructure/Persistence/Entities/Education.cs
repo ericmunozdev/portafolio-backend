@@ -17,6 +17,8 @@ public partial class Education
 
     public bool IsCertification { get; set; }
 
+    public bool IsHighlighted { get; set; }
+
     public bool IsActive { get; set; }
 
     public DateTime CreatedAt { get; set; }

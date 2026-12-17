@@ -9,5 +9,7 @@
         public short? GraduationYear { get; set; }
 
         public bool IsCertification { get; set; }
+
+        public bool IsHighlighted { get; set; }
     }
 }
