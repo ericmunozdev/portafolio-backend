@@ -17,6 +17,7 @@ namespace Portafolio.Infrastructure.Repositories
                 .Include(x => x.ProjectSkills.Where(ps => ps.IsActive))
                 .ThenInclude(ps => ps.Skill)
                 .OrderBy(x => x.StateProyect.Position)
+                .ThenBy(x => x.Title)
                 .ToListAsync();
 
             return projects
