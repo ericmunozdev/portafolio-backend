@@ -32,6 +32,7 @@ namespace Portafolio.Infrastructure.Repositories
                         StartDate = x.StartDate.ToString("MMM yyyy").ToUpper(),
                         EndDate = x.EndDate.HasValue ? x.EndDate.Value.ToString("MMM yyyy").ToUpper() : string.Empty,
                         Responsibility = x.Responsibility,
+                        Metric = x.Metric,
                         IsCollapse = x.IsCollapse,
                         Skills = SkillTreeBuilder.Build(
                             experienceSkills.Select(es => es.Skill),

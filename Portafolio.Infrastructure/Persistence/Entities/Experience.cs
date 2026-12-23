@@ -19,6 +19,8 @@ public partial class Experience
 
     public string Responsibility { get; set; } = null!;
 
+    public string? Metric { get; set; }
+
     public bool IsCollapse { get; set; }
 
     public bool IsActive { get; set; }

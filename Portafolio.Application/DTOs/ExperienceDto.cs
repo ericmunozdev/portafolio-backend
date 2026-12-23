@@ -11,6 +11,8 @@
         public string EndDate { get; set; } = string.Empty;
 
         public string Responsibility { get; set; } = string.Empty;
+        
+        public string? Metric { get; set; }
 
         public bool IsCollapse { get; set; }
 

@@ -217,6 +217,9 @@ public partial class PortafolioDbContext : DbContext
                 .HasDefaultValue(true)
                 .HasColumnName("is_active");
             entity.Property(e => e.IsCollapse).HasColumnName("is_collapse");
+            entity.Property(e => e.Metric)
+                .HasMaxLength(255)
+                .HasColumnName("metric");
             entity.Property(e => e.ProfileId).HasColumnName("profile_id");
             entity.Property(e => e.Responsibility).HasColumnName("responsibility");
             entity.Property(e => e.Role)
