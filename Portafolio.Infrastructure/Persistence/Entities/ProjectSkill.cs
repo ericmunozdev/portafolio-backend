@@ -11,8 +11,6 @@ public partial class ProjectSkill
 
     public Guid SkillId { get; set; }
 
-    public short MonthsExperience { get; set; }
-
     public bool IsActive { get; set; }
 
     public virtual Project Project { get; set; } = null!;

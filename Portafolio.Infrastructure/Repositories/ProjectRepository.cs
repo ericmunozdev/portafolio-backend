@@ -38,8 +38,7 @@ namespace Portafolio.Infrastructure.Repositories
                         WebsiteUrl = x.WebsiteUrl,
                         RepositoryUrl = x.RepositoryUrl,
                         Skills = SkillTreeBuilder.Build(
-                            projectSkills.Select(ps => ps.Skill),
-                            projectSkills.ToDictionary(ps => ps.SkillId, ps => ps.MonthsExperience)
+                            projectSkills.Select(ps => ps.Skill)
                         )
                     };
                 }).ToList();

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using Portafolio.Infrastructure.Persistence.Entities;
@@ -421,7 +421,6 @@ public partial class PortafolioDbContext : DbContext
             entity.Property(e => e.IsActive)
                 .HasDefaultValue(true)
                 .HasColumnName("is_active");
-            entity.Property(e => e.MonthsExperience).HasColumnName("months_experience");
             entity.Property(e => e.ProjectId).HasColumnName("project_id");
             entity.Property(e => e.SkillId).HasColumnName("skill_id");
 

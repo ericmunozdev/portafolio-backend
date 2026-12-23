@@ -48,7 +48,7 @@ namespace Portafolio.Application.Services
             var project = await projectRepository.GetByProfileIdAsync(id);
             var learning = await learningRepository.GetByProfileIdAsync(id);
             var additional = await additionalRepository.GetByProfileIdAsync(id);
-            UpdateMonths(category, experience, project);
+            UpdateMonths(category, experience);
 
             return new CurriculumDto
             {
@@ -65,12 +65,10 @@ namespace Portafolio.Application.Services
 
         private static void UpdateMonths(
             List<CategoryDto> categories,
-            List<ExperienceDto> experiences,
-            List<ProjectDto> projects)
+            List<ExperienceDto> experiences)
         {
             var sumMonthsBySkill = experiences
                 .SelectMany(x => FlattenSkills(x.Skills))
-                .Concat(projects.SelectMany(x => FlattenSkills(x.Skills)))
                 .GroupBy(x => x.Id)
                 .ToDictionary(
                     group => group.Key,
